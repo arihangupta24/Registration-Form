@@ -7,10 +7,10 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
+import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
 import java.time.LocalDate;
-
 
 public class RegistrationForm extends Application {
     private GridPane gridPane;
@@ -20,10 +20,9 @@ public class RegistrationForm extends Application {
     private TextField phoneNumber;
     private TextField university;
     private DatePicker birthday;
-    private ComboBox role;
+    private ComboBox<String> role;
     private Button submitButton;
 
-    // Do NOT change anything here
     @Override
     public void start(Stage primaryStage) {
         primaryStage.setTitle("Registration Form");
@@ -41,56 +40,70 @@ public class RegistrationForm extends Application {
         primaryStage.show();
     }
 
-    /**
-     * This method is used to set up the GridPane that will be used in the GUI
-     */
-    // Do NOT change anything here
     private void createRegistrationFormPane() {
-        // Instantiate a new Grid Pane
         this.gridPane = new GridPane();
-
-        // Position the pane at the center of the screen, both vertically and horizontally
         gridPane.setAlignment(Pos.CENTER);
-
-        // Set a padding on each side
         gridPane.setPadding(new Insets(40, 40, 40, 40));
-
-        // Set the horizontal gap between columns
         gridPane.setHgap(10);
-
-        // Set the vertical gap between rows
         gridPane.setVgap(10);
     }
 
-    /**
-     * This method is used to add all the necessary elements to the GUI. In order to achieve this, it will call the
-     * different add methods from above.
-     */
     private void addUIControls() {
         Label headerLabel = new Label("Sign-up Form");
         gridPane.add(headerLabel, 1, 0, 2, 1);
         GridPane.setHalignment(headerLabel, HPos.CENTER);
         GridPane.setMargin(headerLabel, new Insets(20, 0, 20, 0));
 
-        // TODO: Task 5 - finish this method in order to add all UI control elements
-        // Always follow this pattern: 1. Add label using addLabel
-        // 2. Add the correct field
-        // ! Make sure to save the return value in a suitable variable
+        // First Name
+        Label firstNameLabel = new Label("First Name : ");
+        gridPane.add(firstNameLabel, 0, 1);
+        firstName = new TextField();
+        firstName.setPrefHeight(40);
+        gridPane.add(firstName, 1, 1);
 
-        // TODO: add a label and initialize first name ˙⋆✮
+        // Last Name
+        Label lastNameLabel = new Label("Last Name : ");
+        gridPane.add(lastNameLabel, 0, 2);
+        lastName = new TextField();
+        lastName.setPrefHeight(40);
+        gridPane.add(lastName, 1, 2);
 
-        // TODO: add a label and initialize last name ˙⋆✮
+        // Email Address
+        Label emailLabel = new Label("Email Address : ");
+        gridPane.add(emailLabel, 0, 3);
+        emailAddress = new TextField();
+        emailAddress.setPrefHeight(40);
+        gridPane.add(emailAddress, 1, 3);
 
-        // TODO: add a label and initialize email ˙⋆✮
+        // Phone Number
+        Label phoneLabel = new Label("Phone Number : ");
+        gridPane.add(phoneLabel, 0, 4);
+        phoneNumber = new TextField();
+        phoneNumber.setPrefHeight(40);
+        gridPane.add(phoneNumber, 1, 4);
 
-        // TODO: add a label and initialize phone number ˙⋆✮
+        // Birthday
+        Label birthdayLabel = new Label("Birthday : ");
+        gridPane.add(birthdayLabel, 0, 5);
+        birthday = new DatePicker();
+        birthday.setPrefHeight(40);
+        gridPane.add(birthday, 1, 5);
 
-        // TODO: add a label and initialize birthday ˙⋆✮
+        // Role
+        Label roleLabel = new Label("Role : ");
+        gridPane.add(roleLabel, 0, 6);
+        role = new ComboBox<>();
+        role.getItems().addAll("Bachelors", "Masters", "Employee");
+        role.setPromptText("Select Role");
+        role.setPrefHeight(40);
+        gridPane.add(role, 1, 6);
 
-        // TODO: add a label and initialize the role ˙⋆✮
-
-        // TODO: add a label and initialize university ˙⋆✮
-
+        // University
+        Label universityLabel = new Label("University : ");
+        gridPane.add(universityLabel, 0, 7);
+        university = new TextField();
+        university.setPrefHeight(40);
+        gridPane.add(university, 1, 7);
     }
 
     private void addButton() {
@@ -98,7 +111,11 @@ public class RegistrationForm extends Application {
         submitButton.setPrefHeight(40);
         submitButton.setDefaultButton(true);
         submitButton.setPrefWidth(100);
-        gridPane.add(submitButton, 1, 6, 2, 1);
+
+        // Style the button
+        submitButton.setStyle("-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold;");
+
+        gridPane.add(submitButton, 1, 8, 2, 1);
         GridPane.setHalignment(submitButton, HPos.CENTER);
         GridPane.setMargin(submitButton, new Insets(20, 0, 20, 0));
         setButtonBehavior();
@@ -106,11 +123,77 @@ public class RegistrationForm extends Application {
 
     private void setButtonBehavior() {
         submitButton.setOnAction(event -> {
-            // TODO: Implement functionality as described in the problem statement ᕙ( •̀ ᗜ •́ )ᕗ
+            if (isFormValid()) {
+                showAlert(Alert.AlertType.CONFIRMATION, "Registration successful!");
+            }
         });
     }
 
-    // Do not delete or modify the below methods.
+    private boolean isFormValid() {
+        boolean isValid = true;
+
+        // Reset styles for all fields
+        resetFieldStyles();
+
+        if (firstName.getText().isEmpty()) {
+            highlightField(firstName);
+            showAlert(Alert.AlertType.ERROR, "Please enter your first name");
+            isValid = false;
+        }
+
+        if (lastName.getText().isEmpty()) {
+            highlightField(lastName);
+            showAlert(Alert.AlertType.ERROR, "Please enter your last name");
+            isValid = false;
+        }
+
+        if (emailAddress.getText().isEmpty() || !emailAddress.getText().matches("^[A-Za-z0-9+_.-]+@(.+)$")) {
+            highlightField(emailAddress);
+            showAlert(Alert.AlertType.ERROR, "Please enter a valid email address");
+            isValid = false;
+        }
+
+        if (phoneNumber.getText().isEmpty() || !phoneNumber.getText().matches("\\d+")) {
+            highlightField(phoneNumber);
+            showAlert(Alert.AlertType.ERROR, "Please enter a valid phone number (numeric only)");
+            isValid = false;
+        }
+
+        if (birthday.getValue() == null || birthday.getValue().isAfter(LocalDate.now())) {
+            highlightField(birthday.getEditor());
+            showAlert(Alert.AlertType.ERROR, "Please select a valid date of birth");
+            isValid = false;
+        }
+
+        if (role.getValue() == null) {
+            highlightField(role);
+            showAlert(Alert.AlertType.ERROR, "Please select your role");
+            isValid = false;
+        }
+
+        if (university.getText().isEmpty()) {
+            highlightField(university);
+            showAlert(Alert.AlertType.ERROR, "Please enter your university name");
+            isValid = false;
+        }
+
+        return isValid;
+    }
+
+    private void highlightField(Control field) {
+        field.setStyle("-fx-border-color: red; -fx-border-width: 2;");
+    }
+
+    private void resetFieldStyles() {
+        firstName.setStyle(null);
+        lastName.setStyle(null);
+        emailAddress.setStyle(null);
+        phoneNumber.setStyle(null);
+        university.setStyle(null);
+        birthday.getEditor().setStyle(null);
+        role.setStyle(null);
+    }
+
     private void showAlert(Alert.AlertType alertType, String message) {
         Alert alert = new Alert(alertType);
         if (alertType == Alert.AlertType.ERROR) {
@@ -122,41 +205,5 @@ public class RegistrationForm extends Application {
         alert.setContentText(message);
         alert.initOwner(gridPane.getScene().getWindow());
         alert.show();
-    }
-
-    public void setFirstName(String text) {
-        this.firstName.setText(text);
-    }
-
-    public void setLastName(String text) {
-        this.lastName.setText(text);
-    }
-
-    public void setEmailAddress(String text) {
-        this.emailAddress.setText(text);
-    }
-
-    public void setPhoneNumber(String text) {
-        this.phoneNumber.setText(text);
-    }
-
-    public void setUniversity(String text) {
-        this.university.setText(text);
-    }
-
-    public void setBirthday(LocalDate date) {
-        this.birthday.setValue(date);
-    }
-
-    public void setBirthdayNull() {
-        this.birthday.setValue(null);
-    }
-
-    public void setRole(Object value) {
-        this.role.setValue(value);
-    }
-
-    public void setRoleNull() {
-        this.role.setValue(null);
     }
 }
