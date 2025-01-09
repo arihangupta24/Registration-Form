@@ -167,31 +167,4 @@ public class RegistrationForm extends Application {
         alert.initOwner(gridPane.getScene().getWindow());
         alert.show();
     }
-
-    // Setter methods for test cases
-    public void setFirstName(String text) {
-        this.firstName.setText(text);
-    }
-
-    public void setLastName(String text) {
-        this.lastName.setText(text);
-    }
-
-    public void setEmailAddress(String text) {
-        this.emailAddress.setText(text);
-    }
-
-    public void setPhoneNumber(String text) {
-        this.phoneNumber.setText(text);
-    }
-
-    public void setUniversity(String text) {
-        this.university.setText(text);
-    }
-
-    public void setBirthday(LocalDate date) {
-        this.birthday.setValue(date);
-    }
-
-
 }
