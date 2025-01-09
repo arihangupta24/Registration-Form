@@ -166,4 +166,47 @@ public class RegistrationForm extends Application {
     public static void main(String[] args) {
         launch(args);
     }
+
+    public void setFirstName(String text) {
+        if (firstName != null) {
+            this.firstName.setText(text);
+        }
+    }
+
+    public void setLastName(String text) {
+        if (lastName != null) {
+            this.lastName.setText(text);
+        }
+    }
+
+    public void setEmailAddress(String text) {
+        if (emailAddress != null) {
+            this.emailAddress.setText(text);
+        }
+    }
+
+    public void setPhoneNumber(String text) {
+        if (phoneNumber != null) {
+            this.phoneNumber.setText(text);
+        }
+    }
+
+    public void setUniversity(String text) {
+        if (university != null) {
+            this.university.setText(text);
+        }
+    }
+
+    public void setBirthday(LocalDate date) {
+        if (birthday != null) {
+            this.birthday.setValue(date);
+        }
+    }
+
+    public void setRole(Object value) {
+        if (role != null) {
+            this.role.setValue((String) value);
+        }
+    }
+
 }
