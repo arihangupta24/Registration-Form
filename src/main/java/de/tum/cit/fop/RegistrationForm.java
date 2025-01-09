@@ -7,7 +7,6 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
-import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
 import java.time.LocalDate;
@@ -94,7 +93,6 @@ public class RegistrationForm extends Application {
         gridPane.add(roleLabel, 0, 6);
         role = new ComboBox<>();
         role.getItems().addAll("Bachelors", "Masters", "Employee");
-        role.setPromptText("Select Role");
         role.setPrefHeight(40);
         gridPane.add(role, 1, 6);
 
@@ -111,10 +109,6 @@ public class RegistrationForm extends Application {
         submitButton.setPrefHeight(40);
         submitButton.setDefaultButton(true);
         submitButton.setPrefWidth(100);
-
-        // Style the button
-        submitButton.setStyle("-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold;");
-
         gridPane.add(submitButton, 1, 8, 2, 1);
         GridPane.setHalignment(submitButton, HPos.CENTER);
         GridPane.setMargin(submitButton, new Insets(20, 0, 20, 0));
@@ -130,68 +124,35 @@ public class RegistrationForm extends Application {
     }
 
     private boolean isFormValid() {
-        boolean isValid = true;
-
-        // Reset styles for all fields
-        resetFieldStyles();
-
         if (firstName.getText().isEmpty()) {
-            highlightField(firstName);
             showAlert(Alert.AlertType.ERROR, "Please enter your first name");
-            isValid = false;
+            return false;
         }
-
         if (lastName.getText().isEmpty()) {
-            highlightField(lastName);
             showAlert(Alert.AlertType.ERROR, "Please enter your last name");
-            isValid = false;
+            return false;
         }
-
-        if (emailAddress.getText().isEmpty() || !emailAddress.getText().matches("^[A-Za-z0-9+_.-]+@(.+)$")) {
-            highlightField(emailAddress);
-            showAlert(Alert.AlertType.ERROR, "Please enter a valid email address");
-            isValid = false;
+        if (emailAddress.getText().isEmpty()) {
+            showAlert(Alert.AlertType.ERROR, "Please enter your email address");
+            return false;
         }
-
-        if (phoneNumber.getText().isEmpty() || !phoneNumber.getText().matches("\\d+")) {
-            highlightField(phoneNumber);
-            showAlert(Alert.AlertType.ERROR, "Please enter a valid phone number (numeric only)");
-            isValid = false;
+        if (phoneNumber.getText().isEmpty()) {
+            showAlert(Alert.AlertType.ERROR, "Please enter your phone number");
+            return false;
         }
-
-        if (birthday.getValue() == null || birthday.getValue().isAfter(LocalDate.now())) {
-            highlightField(birthday.getEditor());
-            showAlert(Alert.AlertType.ERROR, "Please select a valid date of birth");
-            isValid = false;
+        if (birthday.getValue() == null) {
+            showAlert(Alert.AlertType.ERROR, "Please select your birthday");
+            return false;
         }
-
         if (role.getValue() == null) {
-            highlightField(role);
             showAlert(Alert.AlertType.ERROR, "Please select your role");
-            isValid = false;
+            return false;
         }
-
         if (university.getText().isEmpty()) {
-            highlightField(university);
             showAlert(Alert.AlertType.ERROR, "Please enter your university name");
-            isValid = false;
+            return false;
         }
-
-        return isValid;
-    }
-
-    private void highlightField(Control field) {
-        field.setStyle("-fx-border-color: red; -fx-border-width: 2;");
-    }
-
-    private void resetFieldStyles() {
-        firstName.setStyle(null);
-        lastName.setStyle(null);
-        emailAddress.setStyle(null);
-        phoneNumber.setStyle(null);
-        university.setStyle(null);
-        birthday.getEditor().setStyle(null);
-        role.setStyle(null);
+        return true;
     }
 
     private void showAlert(Alert.AlertType alertType, String message) {
