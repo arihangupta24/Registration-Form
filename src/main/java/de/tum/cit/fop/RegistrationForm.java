@@ -26,15 +26,10 @@ public class RegistrationForm extends Application {
     public void start(Stage primaryStage) {
         primaryStage.setTitle("Registration Form");
 
-        // Create the registration form grid pane
         createRegistrationFormPane();
-        // Add UI controls to the registration form grid pane
         addUIControls();
-        // Add Button
         addButton();
-        // Create a scene with registration form grid pane as the root node
         Scene scene = new Scene(gridPane, 800, 500);
-        // Set the scene in primary stage
         primaryStage.setScene(scene);
         primaryStage.show();
     }
@@ -54,42 +49,42 @@ public class RegistrationForm extends Application {
         GridPane.setMargin(headerLabel, new Insets(20, 0, 20, 0));
 
         // First Name
-        Label firstNameLabel = new Label("First Name : ");
+        Label firstNameLabel = new Label("First Name:");
         gridPane.add(firstNameLabel, 0, 1);
         firstName = new TextField();
         firstName.setPrefHeight(40);
         gridPane.add(firstName, 1, 1);
 
         // Last Name
-        Label lastNameLabel = new Label("Last Name : ");
+        Label lastNameLabel = new Label("Last Name:");
         gridPane.add(lastNameLabel, 0, 2);
         lastName = new TextField();
         lastName.setPrefHeight(40);
         gridPane.add(lastName, 1, 2);
 
         // Email Address
-        Label emailLabel = new Label("Email Address : ");
-        gridPane.add(emailLabel, 0, 3);
+        Label emailAddressLabel = new Label("Email Address:");
+        gridPane.add(emailAddressLabel, 0, 3);
         emailAddress = new TextField();
         emailAddress.setPrefHeight(40);
         gridPane.add(emailAddress, 1, 3);
 
         // Phone Number
-        Label phoneLabel = new Label("Phone Number : ");
-        gridPane.add(phoneLabel, 0, 4);
+        Label phoneNumberLabel = new Label("Phone Number:");
+        gridPane.add(phoneNumberLabel, 0, 4);
         phoneNumber = new TextField();
         phoneNumber.setPrefHeight(40);
         gridPane.add(phoneNumber, 1, 4);
 
         // Birthday
-        Label birthdayLabel = new Label("Birthday : ");
+        Label birthdayLabel = new Label("Birthday:");
         gridPane.add(birthdayLabel, 0, 5);
         birthday = new DatePicker();
         birthday.setPrefHeight(40);
         gridPane.add(birthday, 1, 5);
 
         // Role
-        Label roleLabel = new Label("Role : ");
+        Label roleLabel = new Label("Role:");
         gridPane.add(roleLabel, 0, 6);
         role = new ComboBox<>();
         role.getItems().addAll("Bachelors", "Masters", "Employee");
@@ -97,7 +92,7 @@ public class RegistrationForm extends Application {
         gridPane.add(role, 1, 6);
 
         // University
-        Label universityLabel = new Label("University : ");
+        Label universityLabel = new Label("University:");
         gridPane.add(universityLabel, 0, 7);
         university = new TextField();
         university.setPrefHeight(40);
@@ -118,44 +113,40 @@ public class RegistrationForm extends Application {
     private void setButtonBehavior() {
         submitButton.setOnAction(event -> {
             if (isFormValid()) {
-                showAlert(Alert.AlertType.CONFIRMATION, "Registration successful!");
+                showAlert(Alert.AlertType.CONFIRMATION, "Registration Successful!");
             }
         });
     }
 
     private boolean isFormValid() {
-        StringBuilder missingFields = new StringBuilder();
-
-        // Check each field
         if (firstName.getText().isEmpty()) {
-            missingFields.append("First Name\n");
-        }
-        if (lastName.getText().isEmpty()) {
-            missingFields.append("Last Name\n");
-        }
-        if (emailAddress.getText().isEmpty()) {
-            missingFields.append("Email Address\n");
-        }
-        if (phoneNumber.getText().isEmpty()) {
-            missingFields.append("Phone Number\n");
-        }
-        if (birthday.getValue() == null) {
-            missingFields.append("Birthday\n");
-        }
-        if (role.getValue() == null) {
-            missingFields.append("Role\n");
-        }
-        if (university.getText().isEmpty()) {
-            missingFields.append("University\n");
-        }
-
-        // If any fields are missing, show an error alert
-        if (missingFields.length() > 0) {
-            showAlert(Alert.AlertType.ERROR, "Please fill in the following fields:\n" + missingFields);
+            showAlert(Alert.AlertType.ERROR, "Please enter your first name");
             return false;
         }
-
-        // If all fields are filled, validation is successful
+        if (lastName.getText().isEmpty()) {
+            showAlert(Alert.AlertType.ERROR, "Please enter your last name");
+            return false;
+        }
+        if (emailAddress.getText().isEmpty()) {
+            showAlert(Alert.AlertType.ERROR, "Please enter your email address");
+            return false;
+        }
+        if (phoneNumber.getText().isEmpty()) {
+            showAlert(Alert.AlertType.ERROR, "Please enter your phone number");
+            return false;
+        }
+        if (university.getText().isEmpty()) {
+            showAlert(Alert.AlertType.ERROR, "Please enter your university");
+            return false;
+        }
+        if (birthday.getValue() == null) {
+            showAlert(Alert.AlertType.ERROR, "Please select your birthday");
+            return false;
+        }
+        if (role.getValue() == null) {
+            showAlert(Alert.AlertType.ERROR, "Please select your role");
+            return false;
+        }
         return true;
     }
 
@@ -170,5 +161,9 @@ public class RegistrationForm extends Application {
         alert.setContentText(message);
         alert.initOwner(gridPane.getScene().getWindow());
         alert.show();
+    }
+
+    public static void main(String[] args) {
+        launch(args);
     }
 }
