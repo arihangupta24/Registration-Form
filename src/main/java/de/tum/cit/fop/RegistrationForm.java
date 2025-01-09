@@ -124,34 +124,38 @@ public class RegistrationForm extends Application {
     }
 
     private boolean isFormValid() {
+        StringBuilder missingFields = new StringBuilder();
+
+        // Check each field
         if (firstName.getText().isEmpty()) {
-            showAlert(Alert.AlertType.ERROR, "Please enter your first name");
-            return false;
+            missingFields.append("First Name\n");
         }
         if (lastName.getText().isEmpty()) {
-            showAlert(Alert.AlertType.ERROR, "Please enter your last name");
-            return false;
+            missingFields.append("Last Name\n");
         }
         if (emailAddress.getText().isEmpty()) {
-            showAlert(Alert.AlertType.ERROR, "Please enter your email address");
-            return false;
+            missingFields.append("Email Address\n");
         }
         if (phoneNumber.getText().isEmpty()) {
-            showAlert(Alert.AlertType.ERROR, "Please enter your phone number");
-            return false;
+            missingFields.append("Phone Number\n");
         }
         if (birthday.getValue() == null) {
-            showAlert(Alert.AlertType.ERROR, "Please select your birthday");
-            return false;
+            missingFields.append("Birthday\n");
         }
         if (role.getValue() == null) {
-            showAlert(Alert.AlertType.ERROR, "Please select your role");
-            return false;
+            missingFields.append("Role\n");
         }
         if (university.getText().isEmpty()) {
-            showAlert(Alert.AlertType.ERROR, "Please enter your university name");
+            missingFields.append("University\n");
+        }
+
+        // If any fields are missing, show an error alert
+        if (missingFields.length() > 0) {
+            showAlert(Alert.AlertType.ERROR, "Please fill in the following fields:\n" + missingFields);
             return false;
         }
+
+        // If all fields are filled, validation is successful
         return true;
     }
 
