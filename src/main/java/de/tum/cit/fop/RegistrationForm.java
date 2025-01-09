@@ -153,7 +153,7 @@ public class RegistrationForm extends Application {
     private void showAlert(Alert.AlertType alertType, String message) {
         Alert alert = new Alert(alertType);
         if (alertType == Alert.AlertType.ERROR) {
-            alert.setTitle("Form Error!");
+            alert.setTitle("Error!"); // Corrected the title for error alerts
         } else if (alertType == Alert.AlertType.CONFIRMATION) {
             alert.setTitle("Registration Successful!");
         }
@@ -162,6 +162,7 @@ public class RegistrationForm extends Application {
         alert.initOwner(gridPane.getScene().getWindow());
         alert.show();
     }
+
 
     public static void main(String[] args) {
         launch(args);
